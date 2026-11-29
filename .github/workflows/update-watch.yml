@@ -1,7 +1,7 @@
-name: Upstream candidate after verified central fleet scan
+name: Upstream candidate after verified central daily fleet scan
 
-# Central fleet watch runs at :00 UTC. This issuer checks at :55 UTC.
-# Scheduled candidate creation only when central report and exact main match.
+# Every UTC/JST hour at :55 after central hourly :00 GET-only scan.
+# Candidate only. No manual UPDATE, PUBLISH, Release, or broad write token here.
 on:
   schedule:
     - cron: "55 * * * *"
@@ -22,13 +22,13 @@ concurrency:
 
 jobs:
   authorize:
-    name: Read-only latest fleet success and exact protected main preflight
+    name: Read-only latest 17-fleet success and exact protected main preflight
     if: github.event_name == 'schedule'
     permissions:
       contents: read
-    uses: pgextwin/build/.github/workflows/operator-update-auto.yml@3e5300afa99b99ea8c11be2a6ef75c994d708c28
+    uses: pgextwin/build/.github/workflows/operator-update-auto.yml@cb49d4a1628cb1ed4ba95d5204db7d15fcc6f485
     with:
-      detector_sha: 3e5300afa99b99ea8c11be2a6ef75c994d708c28
+      detector_sha: cb49d4a1628cb1ed4ba95d5204db7d15fcc6f485
 
   watch_candidate:
     name: Explicit upstream check and Issue reconciliation
@@ -37,7 +37,7 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: pgextwin/build/.github/workflows/check-extension-updates.yml@3e5300afa99b99ea8c11be2a6ef75c994d708c28
+    uses: pgextwin/build/.github/workflows/check-extension-updates.yml@cb49d4a1628cb1ed4ba95d5204db7d15fcc6f485
     with:
       extension_config_path: config/extension.json
       update_watch_path: config/update-watch.json
@@ -51,7 +51,7 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
-    uses: pgextwin/build/.github/workflows/candidate-update.yml@3e5300afa99b99ea8c11be2a6ef75c994d708c28
+    uses: pgextwin/build/.github/workflows/candidate-update.yml@cb49d4a1628cb1ed4ba95d5204db7d15fcc6f485
     with:
       extension_config_path: config/extension.json
       update_watch_path: config/update-watch.json
@@ -77,7 +77,7 @@ jobs:
       ci_run_id: ${{ github.event.workflow_run.id }}
 
   candidate_main_merge_observation:
-    name: Audit real single manifest-only protected candidate main push
+    name: Authenticate main merge and scheduled decision (NONPUBLISHING)
     if: >-
       ${{ github.event_name == 'push' &&
           github.ref == 'refs/heads/main' &&
@@ -100,10 +100,12 @@ jobs:
           needs.candidate_main_merge_observation.outputs.verified_signed_build_intent == 'true' }}
     permissions:
       contents: read
+      issues: read
+      actions: read
       id-token: write
       attestations: write
       artifact-metadata: write
-    uses: pgextwin/build/.github/workflows/build-extension-attested.yml@3e235c7a403bf32a86b1013db6c302ab23e445df
+    uses: pgextwin/build/.github/workflows/build-extension-attested.yml@49113f95db2252b929af8205c573abb0850fa347
     with:
       extension_config_path: config/extension.json
       test_contract_path: config/test-contract.json
@@ -120,4 +122,23 @@ jobs:
       contents: read
       actions: read
       attestations: read
-    uses: pgextwin/build/.github/workflows/verify-signed-candidate-readonly.yml@ca181f8ac4ffb4d5d4b08cd33402b2f30529607f
+    uses: pgextwin/build/.github/workflows/verify-signed-candidate-readonly.yml@64e2251bb44104a423edcccbfb7ae86907863422
+
+  merged_candidate_scheduled_oidc:
+    name: Requalify existing merged candidate with genuine OIDC signature (NO RELEASE)
+    needs: authorize
+    if: >-
+      ${{ github.event_name == 'schedule' &&
+          github.ref == 'refs/heads/main' &&
+          needs.authorize.result == 'success' &&
+          needs.authorize.outputs.mode == 'none' }}
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+      checks: read
+      pull-requests: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    uses: pgextwin/build/.github/workflows/requalify-merged-candidate-signed.yml@64e2251bb44104a423edcccbfb7ae86907863422

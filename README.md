@@ -1,3 +1,10 @@
+> [!NOTE]
+> **中央リポジトリ移行のお知らせ**
+>
+> このリポジトリの拡張機能（`pg_profile`）は、中央リポジトリ [pgextwin/build](https://github.com/pgextwin/build) に移行済みです。
+> 最新のバイナリと情報は、中央カタログサイト [https://pgextwin.github.io/website/ja/](https://pgextwin.github.io/website/ja/) を参照してください。
+> このリポジトリは今後アーカイブ予定です。
+
 # pg_profile 4.16 for Windows x64
 
 pgextwin packages [pg_profile](https://github.com/zubkov-andrei/pg_profile/tree/0e80bd0251cf1603b72504dc693f78382563495f) from the upstream 4.16 release for PostgreSQL 15–18. The extension collects PostgreSQL workload statistics over time and generates reports from those samples.

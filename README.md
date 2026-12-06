@@ -1,9 +1,16 @@
-> [!NOTE]
-> **中央リポジトリ移行のお知らせ**
+> [!IMPORTANT]
+> **このリポジトリはアーカイブ（読み取り専用）されています。**
 >
-> このリポジトリの拡張機能（`pg_profile`）は、中央リポジトリ [pgextwin/build](https://github.com/pgextwin/build) に移行済みです。
-> 最新のバイナリと情報は、中央カタログサイト [https://pgextwin.github.io/website/ja/](https://pgextwin.github.io/website/ja/) を参照してください。
-> このリポジトリは今後アーカイブ予定です。
+> `pgextwin` における `pg_profile` の Windows x64 向け最新バイナリ配布およびビルド管理は、中央リポジトリへ移行しました。今後の最新版取得・お問い合わせは以下の移行先をご利用ください。
+>
+> - **カタログサイト（日本語）**: https://pgextwin.github.io/catalog/ja/
+> - **カタログサイト（English）**: https://pgextwin.github.io/catalog/en/
+> - **中央リポジトリ**: https://github.com/pgextwin/build
+> - **最新バイナリ（中央 Releases）**: https://github.com/pgextwin/build/releases （タグ形式: `pg_profile/v<ver>-windows.<n>`）
+> - **Windows CLI 配布元**: https://github.com/pgextwin/catalog/releases
+> - **不具合報告・お問い合わせ窓口**: https://github.com/pgextwin/build/issues
+>
+> ※本リポジトリの過去の Release 資産・タグ・ソース履歴は、履歴参照およびライセンス・署名監査証跡の保全のため読み取り専用で残存しています。新規インストール・更新には上記の中央 Releases またはカタログサイトをご利用ください。
 
 # pg_profile 4.16 for Windows x64
 
